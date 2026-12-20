@@ -46,6 +46,10 @@ class Settings:
         self.base_url = (env.get("BASE_URL", "http://127.0.0.1:8000").rstrip("/")) or "http://127.0.0.1:8000"
         self.web_origin = (env.get("WEB_ORIGIN", "").strip().rstrip("/")) if env.get("WEB_ORIGIN", "").strip() else self.base_url
         self.allowed_origins = [o.strip() for o in env.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+        # Полный адрес, куда веб-клиент возвращается после входа через Google с ?session=<токен>.
+        # По умолчанию — {web_origin}/web/ (как в штатном клиенте), но для ZanAi это
+        # https://zangetsai.github.io/zanai/. Указывается в .env / переменных Render как WEB_REDIRECT.
+        self.web_redirect = (env.get("WEB_REDIRECT", "").strip().rstrip("/")) or (self.web_origin + "/web/")
 
         # Google
         self.google_client_id = env.get("GOOGLE_CLIENT_ID", "").strip()

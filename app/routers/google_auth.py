@@ -201,7 +201,7 @@ def _redirect_after_done(row):
     final = db.query_one("SELECT * FROM oauth_txs WHERE tx = ?", (row["tx"],))
     if final and final["status"] == "done" and final["session_token"]:
         if final["client"] == "web":
-            target = f"{settings.web_origin}/web/?session={final['session_token']}"
+            target = f"{settings.web_redirect}?session={final['session_token']}"
         else:
             target = f"{settings.base_url}/oauth/done"
     else:
